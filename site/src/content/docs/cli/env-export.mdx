@@ -73,14 +73,14 @@ Values containing single quotes are safely escaped (`'` becomes `'\''`).
 ## Namespace
 
 If the config declares a [`[namespace]`](/reference/toml-schema/#namespace),
-the emitted `export` statements use the **wire name** (e.g. `CIV__API_KEY`), not
+the emitted `export` statements use the **wire name** (e.g. `ACME__API_KEY`), not
 the logical TOML key — so the variable you eval into your shell matches what the
 consumer reads. This is why the separator must be shell-safe (`_`/`__`):
 
 ```bash
 $ envpkt env export
-export CIV__API_KEY='sk-...'
-export CIV__LOG_LEVEL='info'
+export ACME__API_KEY='sk-...'
+export ACME__LOG_LEVEL='info'
 ```
 
 ## Aliases
@@ -99,8 +99,8 @@ list of the names it set:
 
 ```bash
 $ envpkt env export --track
-_ENVPKT_HAD_CIV__API_KEY=${CIV__API_KEY+1}; _ENVPKT_PREV_CIV__API_KEY="${CIV__API_KEY-}"; export CIV__API_KEY='sk-...'
-_ENVPKT_INJECTED='CIV__API_KEY'
+_ENVPKT_HAD_ACME__API_KEY=${ACME__API_KEY+1}; _ENVPKT_PREV_ACME__API_KEY="${ACME__API_KEY-}"; export ACME__API_KEY='sk-...'
+_ENVPKT_INJECTED='ACME__API_KEY'
 ```
 
 A hook unsets/restores the names in `_ENVPKT_INJECTED` before loading the next directory's

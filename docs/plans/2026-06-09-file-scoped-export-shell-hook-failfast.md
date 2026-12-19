@@ -20,9 +20,9 @@
 
 ## Problem
 
-A namespaced project package (`[namespace] prefix = "CIV"`, wire names like
-`CIV__BETTERSTACK_API_KEY`) silently failed to reach the MCP servers launched by an agent from
-that project directory — every `CIV__*` resolved empty ("No teams found"). Two independent root
+A namespaced project package (`[namespace] prefix = "ACME"`, wire names like
+`ACME__BETTERSTACK_API_KEY`) silently failed to reach the MCP servers launched by an agent from
+that project directory — every `ACME__*` resolved empty ("No teams found"). Two independent root
 causes (one earlier hypothesis was wrong and is recorded so it isn't re-investigated):
 
 - **NOT the namespace prefix.** 0.12.0 implements it correctly — `src/core/namespace.ts`
@@ -31,10 +31,10 @@ causes (one earlier hypothesis was wrong and is recorded so it isn't re-investig
 - **Cause 1 — injection only happens at shell start or via `exec`.** The shell injects only the
   _global_ package at start (`eval "$(envpkt env export)"`); the `chpwd` hook only runs
   `envpkt audit` — it never injects. So a process launched from a project dir (which inherits
-  the launcher env) never sees the project's `CIV__*` names unless launched via `envpkt exec`.
+  the launcher env) never sees the project's `ACME__*` names unless launched via `envpkt exec`.
 - **Cause 2 — decryption failed silently.** The project package's private key was absent on
   this machine, so its sealed secrets resolved to **empty** — and the boot/inject path only
-  _warned_ (`boot.ts:287`) instead of failing, so the agent launched with empty `CIV__*` and
+  _warned_ (`boot.ts:287`) instead of failing, so the agent launched with empty `ACME__*` and
   failed three layers downstream. The fix is not key-wrapping machinery; it is **failing fast
   with a clean "key not found, here's how to fix it" error**, plus a single well-bootstrapped
   key so the key is present in the first place.
@@ -167,7 +167,7 @@ _envpkt_chpwd   # run once: chpwd does NOT fire at shell start, so load the open
 - **Decryption happens on entry** — so ambient (`scope = "shell"`) packages need a key that
   resolves without a prompt (plain `0600` file / `ENVPKT_AGE_KEY[_FILE]`). Passphrase/manager keys
   are bootstrap-time or for `exec`-only packages. See the key-availability design principle.
-- **Restore, not unset** — a key may have a prior value (e.g. the global package set `CIV__FOO`);
+- **Restore, not unset** — a key may have a prior value (e.g. the global package set `ACME__FOO`);
   on leave it must be restored, not deleted. The `_ENVPKT_HAD_<key>` marker distinguishes
   "was empty" from "was unset". This is the bounded teardown (O(declared keys)) — not a direnv
   reimplementation.
@@ -254,7 +254,7 @@ original key. [y/N]"`. `--edit` is interactive-only already, so the prompt is fr
 ### Unit / CLI (run everywhere)
 
 - **A1/A2**: `env export` on a `scope = "exec"` package emits **no** secret `export` lines; on
-  `scope = "shell"` emits all under `CIV__*` wire names matching `exec`. `envpkt exec` injects
+  `scope = "shell"` emits all under `ACME__*` wire names matching `exec`. `envpkt exec` injects
   the full set under both scopes (assert `scope` never weakens `exec`). With `--track`, asserts
   a trailing `export _ENVPKT_INJECTED="…"` line listing exactly the emitted wire names.
 - **B1**: a package with `encrypted_value` entries and **no resolvable key** makes
@@ -270,7 +270,7 @@ original key. [y/N]"`. `--edit` is interactive-only already, so the prompt is fr
 ### Smoke (environment-gated: needs age + a real package)
 
 - **A3**: install the inject-capable hook, then in a `scope = "shell"` repo → `cd` in sets
-  `CIV__BETTERSTACK_API_KEY`; `cd` out (to a non-package dir) unsets a key that had no prior
+  `ACME__BETTERSTACK_API_KEY`; `cd` out (to a non-package dir) unsets a key that had no prior
   value, and **restores** the prior value for a key the global package had set (the overlap
   case); `cd` A→B shows B's value, not A's. `cd` into a **subdir** of the same package is a no-op
   (dedup — no re-decrypt, no repeated audit). A shell opened _inside_ a package dir loads it at

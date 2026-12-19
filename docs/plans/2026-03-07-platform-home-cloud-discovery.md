@@ -322,7 +322,7 @@ describe("Platform.cloudStorageDirs", () => {
 
   it("finds OneDrive variants", () => {
     mkdirSync(join(tmpHome, "OneDrive - Personal"))
-    mkdirSync(join(tmpHome, "OneDrive - civala.com"))
+    mkdirSync(join(tmpHome, "OneDrive - example.com"))
     mkdirSync(join(tmpHome, "OneDrive"))
 
     const results = Platform.cloudStorageDirs(tmpHome)
@@ -332,7 +332,7 @@ describe("Platform.cloudStorageDirs", () => {
     })
     const labels = results.map((r) => r.label).toArray()
     expect(labels).toContain("OneDrive - Personal")
-    expect(labels).toContain("OneDrive - civala.com")
+    expect(labels).toContain("OneDrive - example.com")
     expect(labels).toContain("OneDrive")
   })
 

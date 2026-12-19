@@ -3,31 +3,31 @@
 # envpkt with a namespace prefix.
 #
 # Every [secret.*]/[env.*] entry is INJECTED under a prefixed wire name
-# (CIV__API_KEY, CIV__LOG_LEVEL, ...), while the TOML keys you author and the
+# (ACME__API_KEY, ACME__LOG_LEVEL, ...), while the TOML keys you author and the
 # names shown in `audit`/`inspect` stay logical (API_KEY, LOG_LEVEL).
 # The prefix is applied only at the process.env boundary (boot, exec, env export).
 
 version = 1
 
 [namespace]
-prefix    = "CIV"
+prefix    = "ACME"
 separator = "__" # default; MUST be shell-safe ([A-Za-z0-9_]) — '.' and ':' break $VAR/export
 
 [identity]
-name = "civala-gateway"
+name = "acme-gateway"
 consumer = "service"
-description = "Namespaced credential set for the Civala API gateway"
+description = "Namespaced credential set for the Acme API gateway"
 
 [lifecycle]
 stale_warning_days = 90
 
-[secret.API_KEY] # injected as CIV__API_KEY
-service = "civala"
-purpose = "Authenticates the gateway to the Civala core API"
+[secret.API_KEY] # injected as ACME__API_KEY
+service = "acme"
+purpose = "Authenticates the gateway to the Acme core API"
 created = "2026-05-15"
 expires = "2027-05-15"
 last_rotated_at = "2026-05-15"
-rotation_url = "https://console.civala.com/keys"
+rotation_url = "https://console.example.com/keys"
 source = "vault"
 
 # Alias bridge: a `from_key` reference is always logical (independent of the
@@ -38,7 +38,7 @@ from_key = "secret.API_KEY"
 namespace = ""
 purpose = "Un-prefixed name a legacy consumer still hardcodes"
 
-[env.LOG_LEVEL] # injected as CIV__LOG_LEVEL
+[env.LOG_LEVEL] # injected as ACME__LOG_LEVEL
 value = "info"
 purpose = "Gateway log verbosity"
 

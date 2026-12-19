@@ -64,10 +64,10 @@ describe("envpkt headers", () => {
     const { identity, secrets } = await sealedSecrets({ GH_KEY: "gh-token" })
     writeFileSync(
       join(tmpDir, "envpkt.toml"),
-      `version = 1\n\n${identity}\n[secret.GH_KEY]\nservice = "github"\nmcp = [{ server = "civala-github" }]\nencrypted_value = """\n${secrets.GH_KEY}"""\n`,
+      `version = 1\n\n${identity}\n[secret.GH_KEY]\nservice = "github"\nmcp = [{ server = "acme-github" }]\nencrypted_value = """\n${secrets.GH_KEY}"""\n`,
     )
 
-    const result = run(["headers"], { CLAUDE_CODE_MCP_SERVER_NAME: "civala-github" })
+    const result = run(["headers"], { CLAUDE_CODE_MCP_SERVER_NAME: "acme-github" })
 
     expect(result.status).toBe(0)
     expect(JSON.parse(result.stdout)).toEqual({ Authorization: "Bearer gh-token" })
@@ -90,7 +90,7 @@ describe("envpkt headers", () => {
     const { identity, secrets } = await sealedSecrets({ API_KEY: "prefixed", RAW_KEY: "unprefixed" })
     writeFileSync(
       join(tmpDir, "envpkt.toml"),
-      `version = 1\n\n[namespace]\nprefix = "CIV"\n\n${identity}\n` +
+      `version = 1\n\n[namespace]\nprefix = "ACME"\n\n${identity}\n` +
         `[secret.API_KEY]\nmcp = [{ server = "admin" }]\nencrypted_value = """\n${secrets.API_KEY}"""\n\n` +
         `[secret.RAW_KEY]\nnamespace = ""\nmcp = [{ server = "admin", header = "x-raw", scheme = "" }]\nencrypted_value = """\n${secrets.RAW_KEY}"""\n`,
     )
@@ -118,7 +118,7 @@ describe("envpkt headers", () => {
     const { identity, secrets } = await sealedSecrets({ GH_KEY: "gh-token" })
     writeFileSync(
       join(tmpDir, "envpkt.toml"),
-      `version = 1\n\n${identity}\n[secret.GH_KEY]\nmcp = [{ server = "civala-github" }]\nencrypted_value = """\n${secrets.GH_KEY}"""\n`,
+      `version = 1\n\n${identity}\n[secret.GH_KEY]\nmcp = [{ server = "acme-github" }]\nencrypted_value = """\n${secrets.GH_KEY}"""\n`,
     )
 
     const result = run(["headers", "unknown-server"])
@@ -129,13 +129,13 @@ describe("envpkt headers", () => {
   })
 
   it("exits non-zero naming the server when a value does not resolve", () => {
-    writeFileSync(join(tmpDir, "envpkt.toml"), `version = 1\n\n[secret.GH_KEY]\nmcp = [{ server = "civala-github" }]\n`)
+    writeFileSync(join(tmpDir, "envpkt.toml"), `version = 1\n\n[secret.GH_KEY]\nmcp = [{ server = "acme-github" }]\n`)
 
-    const result = run(["headers", "civala-github"])
+    const result = run(["headers", "acme-github"])
 
     expect(result.status).not.toBe(0)
     expect(result.stdout).toBe("")
-    expect(result.stderr).toContain("civala-github")
+    expect(result.stderr).toContain("acme-github")
   })
 
   it("prefers the [server] argument over CLAUDE_CODE_MCP_SERVER_NAME", async () => {

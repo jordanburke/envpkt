@@ -482,7 +482,7 @@ value for <KEY>? [y/N]` first (declining keeps the existing value). Editing an u
 
 - **Namespace prefix for injected environment variable names** ([#35]). An
   optional `[namespace]` table prefixes the **injected** env var name for every
-  `[secret.*]`/`[env.*]` entry (e.g. `CIV__API_KEY`), while the TOML keys you
+  `[secret.*]`/`[env.*]` entry (e.g. `ACME__API_KEY`), while the TOML keys you
   author and the names shown in `audit`/`inspect` stay logical. The prefix is
   applied only at the `process.env` boundary — internal resolution (audit,
   `from_key` references, fnox lookup, catalog merge) stays keyed by the logical

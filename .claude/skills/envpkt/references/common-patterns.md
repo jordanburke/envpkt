@@ -372,20 +372,20 @@ envpkt inspect --format json
 ```toml
 # envpkt.toml — bind the secret to the server name used in .mcp.json
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "civala-github" }]
+mcp = [{ server = "acme-github" }]
 ```
 
 ```json
 {
   "mcpServers": {
-    "civala-github": { "type": "http", "url": "https://github.civala.ai/mcp", "headersHelper": "envpkt headers" }
+    "acme-github": { "type": "http", "url": "https://github.example.com/mcp", "headersHelper": "envpkt headers" }
   }
 }
 ```
 
 ```bash
 # Check what Claude Code will receive
-envpkt headers civala-github   # {"Authorization":"Bearer ..."}
+envpkt headers acme-github   # {"Authorization":"Bearer ..."}
 envpkt validate                # includes an "MCP headers" check
 ```
 

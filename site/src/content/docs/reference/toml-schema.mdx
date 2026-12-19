@@ -31,25 +31,25 @@ prefix is applied only at the `process.env` boundary (`boot()`, `exec`, `env exp
 
 | Field       | Type     | Required | Description                                                                                |
 | ----------- | -------- | -------- | ------------------------------------------------------------------------------------------ |
-| `prefix`    | `string` | Yes      | Prefix applied to injected names (e.g. `CIV` → `CIV__API_KEY`)                             |
+| `prefix`    | `string` | Yes      | Prefix applied to injected names (e.g. `ACME` → `ACME__API_KEY`)                           |
 | `separator` | `string` | No       | Separator between prefix and key. Default `__`. **Must be shell-safe** — see warning below |
 
 ```toml
 [namespace]
-prefix    = "CIV"
+prefix    = "ACME"
 separator = "__"   # optional, default
 
-[secret.API_KEY]   # injected as CIV__API_KEY
+[secret.API_KEY]   # injected as ACME__API_KEY
 service = "example"
 
-[env.LOG_LEVEL]    # injected as CIV__LOG_LEVEL
+[env.LOG_LEVEL]    # injected as ACME__LOG_LEVEL
 value = "info"
 ```
 
 :::caution[Use a shell-safe separator]
 A POSIX shell identifier may contain only `[A-Za-z0-9_]`. The default `__` is
-safe. `.` and `:` are **not** valid in shell variable names — `$CIV.API_KEY`
-fails to parse and `$CIV:API_KEY` silently misparses as a substring expansion.
+safe. `.` and `:` are **not** valid in shell variable names — `$ACME.API_KEY`
+fails to parse and `$ACME:API_KEY` silently misparses as a substring expansion.
 envpkt emits a boot warning if the separator isn't shell-safe, but does not
 reject it. Stick with `_` or `__` unless every consumer reads `process.env`
 directly (never via the shell).
@@ -112,7 +112,7 @@ Per-secret metadata. Each key corresponds to an environment variable name.
 
 ```toml
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "civala-github" }]                                  # Authorization: Bearer <value>
+mcp = [{ server = "acme-github" }]                                  # Authorization: Bearer <value>
 
 [secret.CF_API_KEY]
 mcp = [{ server = "cloudflare", header = "x-api-key", scheme = "" }]  # x-api-key: <value>
@@ -214,9 +214,9 @@ un-prefixed legacy name:
 
 ```toml
 [namespace]
-prefix = "CIV"
+prefix = "ACME"
 
-[secret.API_KEY]                 # injected as CIV__API_KEY
+[secret.API_KEY]                 # injected as ACME__API_KEY
 service = "example"
 
 [secret.LEGACY_API_KEY]

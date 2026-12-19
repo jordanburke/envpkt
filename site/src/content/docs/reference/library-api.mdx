@@ -99,7 +99,7 @@ type BootResult = {
   readonly warnings: ReadonlyArray<string>
   readonly envDefaults: Readonly<Record<string, string>>
   readonly overridden: ReadonlyArray<string>
-  // Logical key → injected wire name (e.g. API_KEY → CIV__API_KEY).
+  // Logical key → injected wire name (e.g. API_KEY → ACME__API_KEY).
   // Identity map when no [namespace] is configured. secrets/envDefaults
   // stay keyed by the logical name; this recovers the actual process.env name.
   readonly envNames: Readonly<Record<string, string>>
@@ -210,7 +210,7 @@ const booted = await bootSafe({ inject: false })
 booted.fold(
   (err) => console.error(err._tag),
   (boot) =>
-    buildMcpHeaders(config, boot.secrets, "civala-github").fold(
+    buildMcpHeaders(config, boot.secrets, "acme-github").fold(
       (err) => console.error(formatMcpHeadersError(err)),
       (headers) => console.log(headers), // { Authorization: "Bearer ..." }
     ),

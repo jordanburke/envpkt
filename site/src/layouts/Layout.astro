@@ -8,8 +8,10 @@ interface Props {
 
 const {
   title,
-  description = "Credentials your agents actually understand. Metadata sidecar for AI agent secrets.",
+  description = "Credential management for AI agents. envpkt records what each secret is for, when it expires and how to rotate it, and the values stay out of reach.",
 } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const image = new URL("/og.png", Astro.site).href
 ---
 
 <!doctype html>
@@ -20,12 +22,19 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="envpkt: credentials your agents actually understand" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

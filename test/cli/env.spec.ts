@@ -244,13 +244,13 @@ describe("envpkt env export", () => {
   })
 
   it("emits the namespaced wire name for env defaults", () => {
-    const toml = `version = 1\n\n[namespace]\nprefix = "CIV"\n\n[env.LOG_LEVEL]\nvalue = "info"\n`
+    const toml = `version = 1\n\n[namespace]\nprefix = "ACME"\n\n[env.LOG_LEVEL]\nvalue = "info"\n`
     writeFileSync(join(tmpDir, "envpkt.toml"), toml)
 
     const result = run(["env", "export"], { cwd: tmpDir })
 
     expect(result.status).toBe(0)
-    expect(result.stdout).toContain("export CIV__LOG_LEVEL='info'")
+    expect(result.stdout).toContain("export ACME__LOG_LEVEL='info'")
     expect(result.stdout).not.toContain("export LOG_LEVEL='info'")
   })
 
@@ -265,13 +265,13 @@ describe("envpkt env export", () => {
 
     const encrypted = `${await sealTo("sk-test-secret-value", recipient)}\n`
 
-    const toml = `version = 1\nscope = "shell"\n\n[namespace]\nprefix = "CIV"\n\n[identity]\nname = "test"\nrecipient = "${recipient}"\nkey_file = "identity.txt"\n\n[secret.MY_SECRET]\nservice = "test"\nencrypted_value = """\n${encrypted}"""\n`
+    const toml = `version = 1\nscope = "shell"\n\n[namespace]\nprefix = "ACME"\n\n[identity]\nname = "test"\nrecipient = "${recipient}"\nkey_file = "identity.txt"\n\n[secret.MY_SECRET]\nservice = "test"\nencrypted_value = """\n${encrypted}"""\n`
     writeFileSync(join(tmpDir, "envpkt.toml"), toml)
 
     const result = run(["env", "export"], { cwd: tmpDir })
 
     expect(result.status).toBe(0)
-    expect(result.stdout).toContain("export CIV__MY_SECRET='sk-test-secret-value'")
+    expect(result.stdout).toContain("export ACME__MY_SECRET='sk-test-secret-value'")
   })
 
   it("emits env defaults regardless of scope, and tracks them with --track", () => {
@@ -317,7 +317,7 @@ describe("envpkt env export", () => {
 
 describe("envpkt env github", () => {
   it("writes env defaults to $GITHUB_ENV under the wire name, unmasked", () => {
-    const toml = `version = 1\n\n[namespace]\nprefix = "CIV"\n\n[env.LOG_LEVEL]\nvalue = "info"\n`
+    const toml = `version = 1\n\n[namespace]\nprefix = "ACME"\n\n[env.LOG_LEVEL]\nvalue = "info"\n`
     writeFileSync(join(tmpDir, "envpkt.toml"), toml)
     const githubEnv = join(tmpDir, "github_env")
     writeFileSync(githubEnv, "")
@@ -326,7 +326,7 @@ describe("envpkt env github", () => {
 
     expect(result.status).toBe(0)
     const written = readFileSync(githubEnv, "utf-8")
-    expect(written).toMatch(/CIV__LOG_LEVEL<<__ENVPKT_[0-9a-f]+__\ninfo\n__ENVPKT_[0-9a-f]+__/)
+    expect(written).toMatch(/ACME__LOG_LEVEL<<__ENVPKT_[0-9a-f]+__\ninfo\n__ENVPKT_[0-9a-f]+__/)
     // env defaults are non-secret — never masked
     expect(result.stdout).not.toContain("::add-mask::info")
   })
@@ -344,7 +344,7 @@ describe("envpkt env github", () => {
       .trim()
     const encrypted = `${await sealTo("sk-ci-secret-value", recipient)}\n`
 
-    const toml = `version = 1\n\n[namespace]\nprefix = "CIV"\n\n[identity]\nname = "ci"\nrecipient = "${recipient}"\n\n[secret.MY_SECRET]\nservice = "test"\nencrypted_value = """\n${encrypted}"""\n`
+    const toml = `version = 1\n\n[namespace]\nprefix = "ACME"\n\n[identity]\nname = "ci"\nrecipient = "${recipient}"\n\n[secret.MY_SECRET]\nservice = "test"\nencrypted_value = """\n${encrypted}"""\n`
     writeFileSync(join(tmpDir, "envpkt.toml"), toml)
     const githubEnv = join(tmpDir, "github_env")
     writeFileSync(githubEnv, "")
@@ -357,7 +357,7 @@ describe("envpkt env github", () => {
     expect(result.status).toBe(0)
     expect(result.stdout).toContain("::add-mask::sk-ci-secret-value")
     const written = readFileSync(githubEnv, "utf-8")
-    expect(written).toContain("CIV__MY_SECRET<<")
+    expect(written).toContain("ACME__MY_SECRET<<")
     expect(written).toContain("sk-ci-secret-value")
   })
 

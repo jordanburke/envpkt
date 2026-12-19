@@ -272,7 +272,7 @@ export const computeEnvAudit = (
 ): EnvAuditResult => {
   const envEntries = config.env ?? {}
 
-  // The live environment holds wire names (e.g. CIV__LOG_LEVEL), so drift is
+  // The live environment holds wire names (e.g. ACME__LOG_LEVEL), so drift is
   // measured against the namespaced name, not the logical key.
   const namer = makeEnvNamer(config)
   const envWire = (key: string): string => namer(key, envEntries[key]?.namespace)

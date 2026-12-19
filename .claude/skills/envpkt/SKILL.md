@@ -204,14 +204,14 @@ on_audit_fail = "pagerduty-alert.sh"
 
 ```toml
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "civala-github" }]                                  # Authorization: Bearer <value>
+mcp = [{ server = "acme-github" }]                                  # Authorization: Bearer <value>
 
 [secret.CF_API_KEY]
 mcp = [{ server = "cloudflare", header = "x-api-key", scheme = "" }]  # x-api-key: <value>
 ```
 
 ```json
-"civala-github": { "type": "http", "url": "https://github.civala.ai/mcp", "headersHelper": "envpkt headers" }
+"acme-github": { "type": "http", "url": "https://github.example.com/mcp", "headersHelper": "envpkt headers" }
 ```
 
 - `header` defaults to `"Authorization"` and must be a valid HTTP header name.
@@ -252,13 +252,13 @@ boundary (`boot()`, `exec`, `env export`).
 
 ```toml
 [namespace]
-prefix    = "CIV"
+prefix    = "ACME"
 separator = "__"   # optional, default; MUST be shell-safe ([A-Za-z0-9_])
 
-[secret.API_KEY]   # injected as CIV__API_KEY
+[secret.API_KEY]   # injected as ACME__API_KEY
 service = "example"
 
-[env.LOG_LEVEL]    # injected as CIV__LOG_LEVEL
+[env.LOG_LEVEL]    # injected as ACME__LOG_LEVEL
 value = "info"
 
 [secret.SHARED]    # per-entry override; "" opts out → injected as plain SHARED
@@ -267,7 +267,7 @@ namespace = ""
 ```
 
 - **Use `_` or `__`** as the separator. `.` and `:` are not valid in shell
-  variable names — `$CIV.API_KEY` fails to parse, `$CIV:API_KEY` silently
+  variable names — `$ACME.API_KEY` fails to parse, `$ACME:API_KEY` silently
   misparses. envpkt warns at boot on a non-shell-safe separator but does not reject it.
 - A per-entry `namespace` overrides the file-level prefix; `""` opts out entirely.
 - `from_key` references stay logical regardless of namespace, so an alias can
@@ -424,7 +424,7 @@ const result: Either<BootError, BootResult> = await bootSafe({ inject: true })
 - `secrets: Readonly<Record<string, string>>` — resolved secret values, keyed by logical name
 - `envDefaults: Readonly<Record<string, string>>` — applied plaintext defaults, keyed by logical name
 - `overridden: ReadonlyArray<string>` — env defaults skipped because already set (logical names)
-- `envNames: Readonly<Record<string, string>>` — logical key → injected wire name (e.g. `API_KEY` → `CIV__API_KEY`); identity map when no namespace is set
+- `envNames: Readonly<Record<string, string>>` — logical key → injected wire name (e.g. `API_KEY` → `ACME__API_KEY`); identity map when no namespace is set
 - `warnings: ReadonlyArray<string>` — non-fatal warnings
 - `configPath: string` — resolved path to the config file
 - `configSource: ConfigSource` — how the config was found: `"flag"` | `"env"` | `"cwd"` | `"search"`
@@ -535,7 +535,7 @@ const result: Either<CatalogError, ResolveResult> = resolveConfig(config, config
 import { buildMcpHeaders, formatMcpHeadersError, validateMcpHeaders } from "envpkt"
 
 // values keyed by logical name, e.g. BootResult.secrets
-const headers: Either<McpHeadersError, Record<string, string>> = buildMcpHeaders(config, boot.secrets, "civala-github")
+const headers: Either<McpHeadersError, Record<string, string>> = buildMcpHeaders(config, boot.secrets, "acme-github")
 const check: Either<McpConfigError, void> = validateMcpHeaders(config)
 ```
 

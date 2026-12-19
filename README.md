@@ -597,15 +597,15 @@ npx envpkt env github --strict
 
 ### `envpkt headers`
 
-Print the HTTP headers for one MCP server as JSON, for Claude Code's `headersHelper`. Bind a secret to a server with `mcp = [{ server = "civala-github" }]` (optional `header`, default `"Authorization"`; `scheme`, default `"Bearer"`, `""` for the raw value).
+Print the HTTP headers for one MCP server as JSON, for Claude Code's `headersHelper`. Bind a secret to a server with `mcp = [{ server = "acme-github" }]` (optional `header`, default `"Authorization"`; `scheme`, default `"Bearer"`, `""` for the raw value).
 
 ```bash
-envpkt headers civala-github   # {"Authorization":"Bearer ..."}
+envpkt headers acme-github   # {"Authorization":"Bearer ..."}
 envpkt headers                 # server from $CLAUDE_CODE_MCP_SERVER_NAME
 ```
 
 ```json
-{ "type": "http", "url": "https://github.civala.ai/mcp", "headersHelper": "envpkt headers" }
+{ "type": "http", "url": "https://github.example.com/mcp", "headersHelper": "envpkt headers" }
 ```
 
 stdout holds only the JSON; warnings and errors go to stderr. It decrypts sealed values through `identity.key_file`, so it works when Claude was launched with a stripped environment and `${VAR}` refs in `.mcp.json` would expand empty. Exits non-zero, naming the server, when nothing matches or a value does not resolve. Without `-c`, it finds `envpkt.toml` like every other command, falling back to the global package when the project has none.
@@ -616,7 +616,7 @@ Start the envpkt MCP server (stdio transport) for AI agent integration.
 
 ```bash
 envpkt mcp
-envpkt mcp -c ~/.envpkt/civala.toml   # pin the packet every tool and resource reads
+envpkt mcp -c ~/.envpkt/acme.toml   # pin the packet every tool and resource reads
 ```
 
 With `-c`, tools and resources read that file instead of resolving one from the working directory or `ENVPKT_CONFIG`. A tool call that passes its own `configPath` still uses that.
@@ -654,7 +654,7 @@ These are searched after CWD but before the built-in candidate paths. Useful for
 Turn off the global package. With `ENVPKT_NO_GLOBAL=1`, discovery stops after `./envpkt.toml` (and its parent folders) and `ENVPKT_SEARCH_PATH`. It never looks in `~/.envpkt/` or cloud-storage folders, including the Windows home and OneDrive that envpkt finds on WSL. `-c`, `ENVPKT_CONFIG` and `ENVPKT_SEARCH_PATH` still work. Any value except empty, `0` or `false` turns it on.
 
 ```bash
-ENVPKT_NO_GLOBAL=1 envpkt headers civala-github   # fail rather than fall back to the global package
+ENVPKT_NO_GLOBAL=1 envpkt headers acme-github   # fail rather than fall back to the global package
 ```
 
 ## Library API
