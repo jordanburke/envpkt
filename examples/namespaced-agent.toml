@@ -14,20 +14,20 @@ prefix    = "CIV"
 separator = "__" # default; MUST be shell-safe ([A-Za-z0-9_]) — '.' and ':' break $VAR/export
 
 [identity]
-name = "civala-gateway"
+name = "acme-gateway"
 consumer = "service"
-description = "Namespaced credential set for the Civala API gateway"
+description = "Namespaced credential set for the Acme API gateway"
 
 [lifecycle]
 stale_warning_days = 90
 
 [secret.API_KEY] # injected as CIV__API_KEY
-service = "civala"
-purpose = "Authenticates the gateway to the Civala core API"
+service = "acme"
+purpose = "Authenticates the gateway to the Acme core API"
 created = "2026-05-15"
 expires = "2027-05-15"
 last_rotated_at = "2026-05-15"
-rotation_url = "https://console.civala.com/keys"
+rotation_url = "https://console.example.com/keys"
 source = "vault"
 
 # Alias bridge: a `from_key` reference is always logical (independent of the

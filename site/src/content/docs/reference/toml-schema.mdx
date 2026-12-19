@@ -112,7 +112,7 @@ Per-secret metadata. Each key corresponds to an environment variable name.
 
 ```toml
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "civala-github" }]                                  # Authorization: Bearer <value>
+mcp = [{ server = "acme-github" }]                                  # Authorization: Bearer <value>
 
 [secret.CF_API_KEY]
 mcp = [{ server = "cloudflare", header = "x-api-key", scheme = "" }]  # x-api-key: <value>

@@ -210,7 +210,7 @@ const booted = await bootSafe({ inject: false })
 booted.fold(
   (err) => console.error(err._tag),
   (boot) =>
-    buildMcpHeaders(config, boot.secrets, "civala-github").fold(
+    buildMcpHeaders(config, boot.secrets, "acme-github").fold(
       (err) => console.error(formatMcpHeadersError(err)),
       (headers) => console.log(headers), // { Authorization: "Bearer ..." }
     ),

@@ -85,13 +85,13 @@ The envpkt MCP server never sees secret values. To send a secret to a **differen
 
 ```toml
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "civala-github" }]
+mcp = [{ server = "acme-github" }]
 ```
 
 ```json
 {
   "mcpServers": {
-    "civala-github": { "type": "http", "url": "https://github.civala.ai/mcp", "headersHelper": "envpkt headers" }
+    "acme-github": { "type": "http", "url": "https://github.example.com/mcp", "headersHelper": "envpkt headers" }
   }
 }
 ```

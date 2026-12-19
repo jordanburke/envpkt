@@ -204,14 +204,14 @@ on_audit_fail = "pagerduty-alert.sh"
 
 ```toml
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "civala-github" }]                                  # Authorization: Bearer <value>
+mcp = [{ server = "acme-github" }]                                  # Authorization: Bearer <value>
 
 [secret.CF_API_KEY]
 mcp = [{ server = "cloudflare", header = "x-api-key", scheme = "" }]  # x-api-key: <value>
 ```
 
 ```json
-"civala-github": { "type": "http", "url": "https://github.civala.ai/mcp", "headersHelper": "envpkt headers" }
+"acme-github": { "type": "http", "url": "https://github.example.com/mcp", "headersHelper": "envpkt headers" }
 ```
 
 - `header` defaults to `"Authorization"` and must be a valid HTTP header name.
@@ -535,7 +535,7 @@ const result: Either<CatalogError, ResolveResult> = resolveConfig(config, config
 import { buildMcpHeaders, formatMcpHeadersError, validateMcpHeaders } from "envpkt"
 
 // values keyed by logical name, e.g. BootResult.secrets
-const headers: Either<McpHeadersError, Record<string, string>> = buildMcpHeaders(config, boot.secrets, "civala-github")
+const headers: Either<McpHeadersError, Record<string, string>> = buildMcpHeaders(config, boot.secrets, "acme-github")
 const check: Either<McpConfigError, void> = validateMcpHeaders(config)
 ```
 

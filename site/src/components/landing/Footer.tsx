@@ -109,16 +109,17 @@ export default function Footer() {
 
         <div className="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm">MIT License</p>
-          <div className="flex gap-4 text-sm">
-            <a
-              href="https://github.com/jordanburke"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              @jordanburke
+          <p className="text-sm">
+            By{" "}
+            <a href="https://github.com/jordanburke" className="underline hover:text-white transition-colors">
+              Jordan Burke
             </a>
-          </div>
+            . Affiliated with{" "}
+            <a href="https://sapientsai.com" className="underline hover:text-white transition-colors">
+              SapientsAI
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>

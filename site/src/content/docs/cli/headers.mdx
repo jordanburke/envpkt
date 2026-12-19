@@ -37,7 +37,7 @@ Bind a secret to a server with the [`mcp` field](/reference/toml-schema/#mcp-hea
 ```toml
 [secret.GITHUB_MCP_API_KEY]
 service = "github"
-mcp = [{ server = "civala-github" }]
+mcp = [{ server = "acme-github" }]
 encrypted_value = """..."""
 ```
 
@@ -46,21 +46,21 @@ Point the server's `headersHelper` at envpkt in `.mcp.json`:
 ```json
 {
   "mcpServers": {
-    "civala-github": {
+    "acme-github": {
       "type": "http",
-      "url": "https://github.civala.ai/mcp",
+      "url": "https://github.example.com/mcp",
       "headersHelper": "envpkt headers"
     }
   }
 }
 ```
 
-Claude Code then sends `Authorization: Bearer <value>` to `civala-github`.
+Claude Code then sends `Authorization: Bearer <value>` to `acme-github`.
 
 ## Output
 
 ```bash
-$ envpkt headers civala-github
+$ envpkt headers acme-github
 {"Authorization":"Bearer ghp_..."}
 ```
 

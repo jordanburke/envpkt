@@ -72,7 +72,7 @@ encrypted_value = "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24..."
 service = "github"
 # Send to HTTP MCP servers via Claude Code's headersHelper (`envpkt headers`).
 # header defaults to "Authorization", scheme to "Bearer"; scheme = "" sends the raw value.
-mcp = [{ server = "civala-github" }, { server = "gh-raw", header = "x-api-key", scheme = "" }]
+mcp = [{ server = "acme-github" }, { server = "gh-raw", header = "x-api-key", scheme = "" }]
 
 # --- Environment Defaults (non-secret, safe to commit) ---
 

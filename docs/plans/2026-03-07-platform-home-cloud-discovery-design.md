@@ -9,7 +9,7 @@
 envpkt config discovery on WSL fails to find OneDrive-synced `envpkt.toml` because:
 
 1. `$USER` in WSL differs from Windows username (e.g. `jordanburke` vs `jordan.burke`)
-2. OneDrive folder names vary (e.g. `OneDrive - civala.com`, `OneDrive - Personal`, `OneDrive`)
+2. OneDrive folder names vary (e.g. `OneDrive - example.com`, `OneDrive - Personal`, `OneDrive`)
 3. Static hardcoded paths can't handle this variation
 
 ## Solution
@@ -59,7 +59,7 @@ Detection patterns per provider:
 - **dropbox**: `Dropbox`
 - **icloud**: `Library/Mobile Documents/com~apple~CloudDocs`
 
-Label is the actual directory name (e.g. `OneDrive - civala.com`).
+Label is the actual directory name (e.g. `OneDrive - example.com`).
 
 ## envpkt Changes
 
