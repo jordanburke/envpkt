@@ -38,7 +38,7 @@
       ],
       "properties": {
         "prefix": {
-          "description": "Namespace prefix applied to all injected env/secret names (e.g. 'CIV' -> CIV__API_KEY)",
+          "description": "Namespace prefix applied to all injected env/secret names (e.g. 'ACME' -> ACME__API_KEY)",
           "type": "string"
         },
         "separator": {

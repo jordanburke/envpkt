@@ -552,11 +552,11 @@ describe("computeEnvAudit", () => {
   it("reads the current value from the namespaced wire name", () => {
     const config: EnvpktConfig = {
       version: 1,
-      namespace: { prefix: "CIV" },
+      namespace: { prefix: "ACME" },
       env: { LOG_LEVEL: { value: "info" } },
     }
 
-    const result = computeEnvAudit(config, { CIV__LOG_LEVEL: "info" })
+    const result = computeEnvAudit(config, { ACME__LOG_LEVEL: "info" })
     const entry = result.entries.find((e) => e.key === "LOG_LEVEL")
 
     expect(entry?.status).toBe("default")
@@ -566,11 +566,11 @@ describe("computeEnvAudit", () => {
   it("reports overridden when the wire-name value differs from the default", () => {
     const config: EnvpktConfig = {
       version: 1,
-      namespace: { prefix: "CIV" },
+      namespace: { prefix: "ACME" },
       env: { LOG_LEVEL: { value: "info" } },
     }
 
-    const result = computeEnvAudit(config, { CIV__LOG_LEVEL: "debug" })
+    const result = computeEnvAudit(config, { ACME__LOG_LEVEL: "debug" })
     const entry = result.entries.find((e) => e.key === "LOG_LEVEL")
 
     expect(entry?.status).toBe("overridden")

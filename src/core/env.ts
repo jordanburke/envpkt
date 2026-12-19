@@ -72,7 +72,7 @@ export const envCheck = (config: EnvpktConfig, env: Readonly<Record<string, stri
   const metaKeys = Object.keys(secretEntries)
   const metaKeysSet = Set(metaKeys)
 
-  // Namespace boundary: the live environment holds wire names (e.g. CIV__API_KEY),
+  // Namespace boundary: the live environment holds wire names (e.g. ACME__API_KEY),
   // so presence checks and the tracked-key set must use wire names too. References
   // (from_key) stay logical — a target's presence is checked at the target's wire name.
   const namer = makeEnvNamer(config)
@@ -132,7 +132,7 @@ export const envCheck = (config: EnvpktConfig, env: Readonly<Record<string, stri
 
   // Keys considered "tracked" = secrets ∪ env defaults (after dedup above).
   // Use wire names so credential-shaped env vars injected under a namespace
-  // (e.g. CIV__API_KEY) match their tracking entry instead of looking untracked.
+  // (e.g. ACME__API_KEY) match their tracking entry instead of looking untracked.
   const trackedKeys = Set([...metaKeys.map(secretWire), ...envDefaultEntries.map((e) => envWire(e.envVar))])
 
   // Direction 2: env vars → find credential-shaped vars not in TOML

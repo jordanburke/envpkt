@@ -90,7 +90,7 @@ describe("envpkt headers", () => {
     const { identity, secrets } = await sealedSecrets({ API_KEY: "prefixed", RAW_KEY: "unprefixed" })
     writeFileSync(
       join(tmpDir, "envpkt.toml"),
-      `version = 1\n\n[namespace]\nprefix = "CIV"\n\n${identity}\n` +
+      `version = 1\n\n[namespace]\nprefix = "ACME"\n\n${identity}\n` +
         `[secret.API_KEY]\nmcp = [{ server = "admin" }]\nencrypted_value = """\n${secrets.API_KEY}"""\n\n` +
         `[secret.RAW_KEY]\nnamespace = ""\nmcp = [{ server = "admin", header = "x-raw", scheme = "" }]\nencrypted_value = """\n${secrets.RAW_KEY}"""\n`,
     )

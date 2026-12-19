@@ -49,7 +49,7 @@ envpkt exec --profile staging -- node server.js
 Requires [fnox integration](/integrations/fnox/) or [sealed packets](/getting-started/the-toml-file/) for secret injection.
 
 If the config declares a [`[namespace]`](/reference/toml-schema/#namespace), the
-subprocess receives each value under its **wire name** (e.g. `CIV__API_KEY`),
+subprocess receives each value under its **wire name** (e.g. `ACME__API_KEY`),
 matching what `boot()` would inject — not the logical TOML key.
 
 :::tip

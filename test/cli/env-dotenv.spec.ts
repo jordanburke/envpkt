@@ -81,10 +81,10 @@ describe("envpkt env dotenv", () => {
   })
 
   it("applies the namespace to wire names", () => {
-    const toml = `version = 1\n\n[namespace]\nprefix = "CIV"\n\n[env.GREETING]\nvalue = "hello"\n`
+    const toml = `version = 1\n\n[namespace]\nprefix = "ACME"\n\n[env.GREETING]\nvalue = "hello"\n`
     writeFileSync(join(tmpDir, "envpkt.toml"), toml)
 
     const { stdout } = run(["env", "dotenv"])
-    expect(stdout).toContain("CIV__GREETING=hello")
+    expect(stdout).toContain("ACME__GREETING=hello")
   })
 })

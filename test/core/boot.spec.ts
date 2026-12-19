@@ -810,10 +810,10 @@ describe("bootSafe with aliases", () => {
 describe("bootSafe with namespace", () => {
   it("injects an env default under the namespaced wire name, keeping BootResult logical", async () => {
     const configPath = writeConfig(
-      [`version = 1`, `[namespace]`, `prefix = "CIV"`, `[env.NS_LOG_LEVEL]`, `value = "info"`].join("\n"),
+      [`version = 1`, `[namespace]`, `prefix = "ACME"`, `[env.NS_LOG_LEVEL]`, `value = "info"`].join("\n"),
     )
 
-    delete process.env["CIV__NS_LOG_LEVEL"]
+    delete process.env["ACME__NS_LOG_LEVEL"]
     delete process.env["NS_LOG_LEVEL"]
 
     try {
@@ -822,13 +822,13 @@ describe("bootSafe with namespace", () => {
         (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
         (boot) => {
           // wire name in the environment, logical name in the result
-          expect(process.env["CIV__NS_LOG_LEVEL"]).toBe("info")
+          expect(process.env["ACME__NS_LOG_LEVEL"]).toBe("info")
           expect(process.env["NS_LOG_LEVEL"]).toBeUndefined()
           expect(boot.envDefaults).toEqual({ NS_LOG_LEVEL: "info" })
         },
       )
     } finally {
-      delete process.env["CIV__NS_LOG_LEVEL"]
+      delete process.env["ACME__NS_LOG_LEVEL"]
       delete process.env["NS_LOG_LEVEL"]
     }
   })
@@ -838,14 +838,14 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[env.NS_SHARED]`,
         `value = "shared-val"`,
         `namespace = ""`,
       ].join("\n"),
     )
 
-    delete process.env["CIV__NS_SHARED"]
+    delete process.env["ACME__NS_SHARED"]
     delete process.env["NS_SHARED"]
 
     try {
@@ -854,12 +854,12 @@ describe("bootSafe with namespace", () => {
         (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
         (boot) => {
           expect(process.env["NS_SHARED"]).toBe("shared-val")
-          expect(process.env["CIV__NS_SHARED"]).toBeUndefined()
+          expect(process.env["ACME__NS_SHARED"]).toBeUndefined()
           expect(boot.envDefaults).toEqual({ NS_SHARED: "shared-val" })
         },
       )
     } finally {
-      delete process.env["CIV__NS_SHARED"]
+      delete process.env["ACME__NS_SHARED"]
       delete process.env["NS_SHARED"]
     }
   })
@@ -869,7 +869,7 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[env.NS_LEGACY]`,
         `value = "legacy-val"`,
         `namespace = "OLD"`,
@@ -877,7 +877,7 @@ describe("bootSafe with namespace", () => {
     )
 
     delete process.env["OLD__NS_LEGACY"]
-    delete process.env["CIV__NS_LEGACY"]
+    delete process.env["ACME__NS_LEGACY"]
 
     try {
       const result = await bootSafe({ configPath, inject: true })
@@ -885,23 +885,23 @@ describe("bootSafe with namespace", () => {
         (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
         (boot) => {
           expect(process.env["OLD__NS_LEGACY"]).toBe("legacy-val")
-          expect(process.env["CIV__NS_LEGACY"]).toBeUndefined()
+          expect(process.env["ACME__NS_LEGACY"]).toBeUndefined()
           expect(boot.envDefaults).toEqual({ NS_LEGACY: "legacy-val" })
         },
       )
     } finally {
       delete process.env["OLD__NS_LEGACY"]
-      delete process.env["CIV__NS_LEGACY"]
+      delete process.env["ACME__NS_LEGACY"]
     }
   })
 
   it("detects an override against the namespaced wire name", async () => {
     const configPath = writeConfig(
-      [`version = 1`, `[namespace]`, `prefix = "CIV"`, `[env.NS_PORT]`, `value = "3000"`].join("\n"),
+      [`version = 1`, `[namespace]`, `prefix = "ACME"`, `[env.NS_PORT]`, `value = "3000"`].join("\n"),
     )
 
     delete process.env["NS_PORT"]
-    process.env["CIV__NS_PORT"] = "8080"
+    process.env["ACME__NS_PORT"] = "8080"
 
     try {
       const result = await bootSafe({ configPath, inject: true })
@@ -910,18 +910,18 @@ describe("bootSafe with namespace", () => {
         (boot) => {
           expect(boot.overridden).toContain("NS_PORT")
           expect(boot.envDefaults).toEqual({})
-          expect(process.env["CIV__NS_PORT"]).toBe("8080")
+          expect(process.env["ACME__NS_PORT"]).toBe("8080")
         },
       )
     } finally {
-      delete process.env["CIV__NS_PORT"]
+      delete process.env["ACME__NS_PORT"]
       delete process.env["NS_PORT"]
     }
   })
 
   it("warns when the namespace separator is not shell-safe", async () => {
     const configPath = writeConfig(
-      [`version = 1`, `[namespace]`, `prefix = "CIV"`, `separator = "."`, `[env.NS_DOT]`, `value = "v"`].join("\n"),
+      [`version = 1`, `[namespace]`, `prefix = "ACME"`, `separator = "."`, `[env.NS_DOT]`, `value = "v"`].join("\n"),
     )
 
     const result = await bootSafe({ configPath, inject: false })
@@ -935,7 +935,7 @@ describe("bootSafe with namespace", () => {
 
   it("does not warn for the default shell-safe separator", async () => {
     const configPath = writeConfig(
-      [`version = 1`, `[namespace]`, `prefix = "CIV"`, `[env.NS_OK]`, `value = "v"`].join("\n"),
+      [`version = 1`, `[namespace]`, `prefix = "ACME"`, `[env.NS_OK]`, `value = "v"`].join("\n"),
     )
 
     const result = await bootSafe({ configPath, inject: false })
@@ -952,7 +952,7 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[secret.API_KEY]`,
         `service = "x"`,
         `[secret.SHARED]`,
@@ -967,8 +967,8 @@ describe("bootSafe with namespace", () => {
     result.fold(
       (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
       (boot) => {
-        expect(boot.envNames["API_KEY"]).toBe("CIV__API_KEY")
-        expect(boot.envNames["LOG_LEVEL"]).toBe("CIV__LOG_LEVEL")
+        expect(boot.envNames["API_KEY"]).toBe("ACME__API_KEY")
+        expect(boot.envNames["LOG_LEVEL"]).toBe("ACME__LOG_LEVEL")
         expect(boot.envNames["SHARED"]).toBe("SHARED")
       },
     )
@@ -979,7 +979,7 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[env.SERVICE_URL]`,
         `value = "https://api.example.com"`,
         `[env.LEGACY_URL]`,
@@ -987,8 +987,8 @@ describe("bootSafe with namespace", () => {
       ].join("\n"),
     )
 
-    delete process.env["CIV__SERVICE_URL"]
-    delete process.env["CIV__LEGACY_URL"]
+    delete process.env["ACME__SERVICE_URL"]
+    delete process.env["ACME__LEGACY_URL"]
 
     try {
       const result = await bootSafe({ configPath, inject: true })
@@ -996,13 +996,13 @@ describe("bootSafe with namespace", () => {
         (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
         () => {
           // both canonical and alias land under the file namespace
-          expect(process.env["CIV__SERVICE_URL"]).toBe("https://api.example.com")
-          expect(process.env["CIV__LEGACY_URL"]).toBe("https://api.example.com")
+          expect(process.env["ACME__SERVICE_URL"]).toBe("https://api.example.com")
+          expect(process.env["ACME__LEGACY_URL"]).toBe("https://api.example.com")
         },
       )
     } finally {
-      delete process.env["CIV__SERVICE_URL"]
-      delete process.env["CIV__LEGACY_URL"]
+      delete process.env["ACME__SERVICE_URL"]
+      delete process.env["ACME__LEGACY_URL"]
     }
   })
 
@@ -1011,7 +1011,7 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[env.SERVICE_URL]`,
         `value = "https://api.example.com"`,
         `[env.LEGACY_URL]`,
@@ -1020,7 +1020,7 @@ describe("bootSafe with namespace", () => {
       ].join("\n"),
     )
 
-    delete process.env["CIV__SERVICE_URL"]
+    delete process.env["ACME__SERVICE_URL"]
     delete process.env["LEGACY_URL"]
 
     try {
@@ -1029,13 +1029,13 @@ describe("bootSafe with namespace", () => {
         (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
         () => {
           // canonical stays namespaced; the opted-out alias bridges to the plain name
-          expect(process.env["CIV__SERVICE_URL"]).toBe("https://api.example.com")
+          expect(process.env["ACME__SERVICE_URL"]).toBe("https://api.example.com")
           expect(process.env["LEGACY_URL"]).toBe("https://api.example.com")
-          expect(process.env["CIV__LEGACY_URL"]).toBeUndefined()
+          expect(process.env["ACME__LEGACY_URL"]).toBeUndefined()
         },
       )
     } finally {
-      delete process.env["CIV__SERVICE_URL"]
+      delete process.env["ACME__SERVICE_URL"]
       delete process.env["LEGACY_URL"]
     }
   })
@@ -1059,7 +1059,7 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[identity]`,
         `name = "test-alias-ns"`,
         `recipient = "${recipient}"`,
@@ -1075,7 +1075,7 @@ describe("bootSafe with namespace", () => {
       ].join("\n"),
     )
 
-    delete process.env["CIV__API_KEY"]
+    delete process.env["ACME__API_KEY"]
     delete process.env["LEGACY_API_KEY"]
 
     try {
@@ -1086,12 +1086,12 @@ describe("bootSafe with namespace", () => {
           // BootResult stays logical; injection respects each entry's namespace
           expect(boot.secrets["API_KEY"]).toBe("canonical-value")
           expect(boot.secrets["LEGACY_API_KEY"]).toBe("canonical-value")
-          expect(process.env["CIV__API_KEY"]).toBe("canonical-value")
+          expect(process.env["ACME__API_KEY"]).toBe("canonical-value")
           expect(process.env["LEGACY_API_KEY"]).toBe("canonical-value")
         },
       )
     } finally {
-      delete process.env["CIV__API_KEY"]
+      delete process.env["ACME__API_KEY"]
       delete process.env["LEGACY_API_KEY"]
     }
   })
@@ -1115,7 +1115,7 @@ describe("bootSafe with namespace", () => {
       [
         `version = 1`,
         `[namespace]`,
-        `prefix = "CIV"`,
+        `prefix = "ACME"`,
         `[identity]`,
         `name = "test-ns"`,
         `recipient = "${recipient}"`,
@@ -1128,7 +1128,7 @@ describe("bootSafe with namespace", () => {
       ].join("\n"),
     )
 
-    delete process.env["CIV__SEALED_NS"]
+    delete process.env["ACME__SEALED_NS"]
     delete process.env["SEALED_NS"]
 
     try {
@@ -1136,7 +1136,7 @@ describe("bootSafe with namespace", () => {
       result.fold(
         (err) => expect.unreachable(`Expected Right, got ${err._tag}`),
         (boot) => {
-          expect(process.env["CIV__SEALED_NS"]).toBe("sealed-ns-value")
+          expect(process.env["ACME__SEALED_NS"]).toBe("sealed-ns-value")
           expect(process.env["SEALED_NS"]).toBeUndefined()
           // BootResult stays logical
           expect(boot.secrets["SEALED_NS"]).toBe("sealed-ns-value")
@@ -1144,7 +1144,7 @@ describe("bootSafe with namespace", () => {
         },
       )
     } finally {
-      delete process.env["CIV__SEALED_NS"]
+      delete process.env["ACME__SEALED_NS"]
       delete process.env["SEALED_NS"]
     }
   })

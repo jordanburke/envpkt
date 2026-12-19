@@ -38,7 +38,7 @@ const run = (args: string[]): { stdout: string; status: number } => {
 
 describe("envpkt exec with namespace", () => {
   it("injects env defaults into the child under the namespaced wire name", () => {
-    const toml = `version = 1\n\n[namespace]\nprefix = "CIV"\n\n[env.GREETING]\nvalue = "hello"\n`
+    const toml = `version = 1\n\n[namespace]\nprefix = "ACME"\n\n[env.GREETING]\nvalue = "hello"\n`
     writeFileSync(join(tmpDir, "envpkt.toml"), toml)
 
     const result = run([
@@ -47,7 +47,7 @@ describe("envpkt exec with namespace", () => {
       "--",
       "node",
       "-e",
-      'process.stdout.write(`${process.env.CIV__GREETING ?? "MISSING"}|${process.env.GREETING ?? "unset"}`)',
+      'process.stdout.write(`${process.env.ACME__GREETING ?? "MISSING"}|${process.env.GREETING ?? "unset"}`)',
     ])
 
     expect(result.status).toBe(0)

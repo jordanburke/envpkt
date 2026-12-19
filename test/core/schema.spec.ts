@@ -85,12 +85,12 @@ describe("EnvpktConfigSchema", () => {
   })
 
   it("validates a config with a top-level namespace", () => {
-    const config = { version: 1, namespace: { prefix: "CIV", separator: "__" } }
+    const config = { version: 1, namespace: { prefix: "ACME", separator: "__" } }
     expect(configChecker.Check(config)).toBe(true)
   })
 
   it("validates a namespace with only a prefix (separator optional)", () => {
-    const config = { version: 1, namespace: { prefix: "CIV" } }
+    const config = { version: 1, namespace: { prefix: "ACME" } }
     expect(configChecker.Check(config)).toBe(true)
   })
 

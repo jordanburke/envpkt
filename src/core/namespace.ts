@@ -34,7 +34,7 @@ export const makeEnvNamer = (config: EnvpktConfig): ((logicalKey: string, entryN
 }
 
 /**
- * Dotted display form (e.g. `CIV.API_KEY`) for human/agent-facing output —
+ * Dotted display form (e.g. `ACME.API_KEY`) for human/agent-facing output —
  * format, MCP, and audit. Never use this for injection; the wire name uses the
  * shell-safe separator instead.
  */

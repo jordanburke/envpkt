@@ -235,7 +235,7 @@ export type BootResult = {
   readonly envDefaults: Readonly<Record<string, string>>
   readonly overridden: ReadonlyArray<string>
   /**
-   * Map of logical key → injected wire name (e.g. API_KEY → CIV__API_KEY).
+   * Map of logical key → injected wire name (e.g. API_KEY → ACME__API_KEY).
    * `secrets`/`envDefaults` stay keyed by the logical name; this is how
    * shell-facing consumers (exec, env export) recover the actual process.env
    * name. Identity map when no namespace is configured.

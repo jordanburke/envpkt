@@ -12,27 +12,27 @@ describe("makeEnvNamer", () => {
   })
 
   it("prefixes with the file-level namespace and default '__' separator", () => {
-    const namer = makeEnvNamer(cfg({ prefix: "CIV" }))
-    expect(namer("API_KEY")).toBe("CIV__API_KEY")
+    const namer = makeEnvNamer(cfg({ prefix: "ACME" }))
+    expect(namer("API_KEY")).toBe("ACME__API_KEY")
   })
 
   it("uses a custom separator when provided", () => {
-    const namer = makeEnvNamer(cfg({ prefix: "CIV", separator: "_" }))
-    expect(namer("API_KEY")).toBe("CIV_API_KEY")
+    const namer = makeEnvNamer(cfg({ prefix: "ACME", separator: "_" }))
+    expect(namer("API_KEY")).toBe("ACME_API_KEY")
   })
 
   it("lets a per-entry namespace override the file-level prefix", () => {
-    const namer = makeEnvNamer(cfg({ prefix: "CIV" }))
+    const namer = makeEnvNamer(cfg({ prefix: "ACME" }))
     expect(namer("LEGACY_KEY", "OLD")).toBe("OLD__LEGACY_KEY")
   })
 
   it("treats an empty per-entry namespace as an explicit opt-out", () => {
-    const namer = makeEnvNamer(cfg({ prefix: "CIV" }))
+    const namer = makeEnvNamer(cfg({ prefix: "ACME" }))
     expect(namer("SHARED_TOKEN", "")).toBe("SHARED_TOKEN")
   })
 
   it("inherits the file-level separator for per-entry overrides", () => {
-    const namer = makeEnvNamer(cfg({ prefix: "CIV", separator: "_" }))
+    const namer = makeEnvNamer(cfg({ prefix: "ACME", separator: "_" }))
     expect(namer("LEGACY_KEY", "OLD")).toBe("OLD_LEGACY_KEY")
   })
 
@@ -48,15 +48,15 @@ describe("displayName", () => {
   })
 
   it("renders the dotted form regardless of the wire separator", () => {
-    expect(displayName(cfg({ prefix: "CIV", separator: "__" }), "API_KEY")).toBe("CIV.API_KEY")
+    expect(displayName(cfg({ prefix: "ACME", separator: "__" }), "API_KEY")).toBe("ACME.API_KEY")
   })
 
   it("honors a per-entry override in the dotted display form", () => {
-    expect(displayName(cfg({ prefix: "CIV" }), "LEGACY_KEY", "OLD")).toBe("OLD.LEGACY_KEY")
+    expect(displayName(cfg({ prefix: "ACME" }), "LEGACY_KEY", "OLD")).toBe("OLD.LEGACY_KEY")
   })
 
   it("opts out of the dotted prefix for an empty per-entry namespace", () => {
-    expect(displayName(cfg({ prefix: "CIV" }), "SHARED_TOKEN", "")).toBe("SHARED_TOKEN")
+    expect(displayName(cfg({ prefix: "ACME" }), "SHARED_TOKEN", "")).toBe("SHARED_TOKEN")
   })
 })
 

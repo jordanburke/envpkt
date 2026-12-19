@@ -48,7 +48,7 @@ export const AgentIdentitySchema = IdentitySchema
 export const NamespaceSchema = Type.Object(
   {
     prefix: Type.String({
-      description: "Namespace prefix applied to all injected env/secret names (e.g. 'CIV' -> CIV__API_KEY)",
+      description: "Namespace prefix applied to all injected env/secret names (e.g. 'ACME' -> ACME__API_KEY)",
     }),
     separator: Type.Optional(
       Type.String({
