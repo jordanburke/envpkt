@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://envpkt.com/sitemap-index.xml
