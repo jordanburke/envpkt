@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-19
+
+### Changed
+
+- Docs: the README, docs site, skill, schema descriptions and examples use neutral placeholder names, such
+  as `acme-github` and the `ACME` namespace prefix. No library or CLI behavior changes.
+
 ## [0.20.0] - 2026-11-24
 
 ### Changed
