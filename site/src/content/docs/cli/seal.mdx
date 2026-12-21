@@ -1,0 +1,62 @@
+---
+title: envpkt seal
+description: Encrypt secret values into envpkt.toml with age
+---
+
+Encrypt secret values into `envpkt.toml` with [age](https://github.com/FiloSottile/age). Each value is written as an `encrypted_value` block on its `[secret.*]` entry. Only the ciphertext and metadata are stored, so a sealed config is safe to commit.
+
+Sealing needs `identity.recipient`, the age public key. Run [`envpkt keygen`](/cli/keygen/) first to create a keypair and fill it in.
+
+## Usage
+
+```bash
+envpkt seal [options]
+```
+
+## Options
+
+| Option                | Description                                                                         | Default         |
+| --------------------- | ----------------------------------------------------------------------------------- | --------------- |
+| `-c, --config <path>` | Path to `envpkt.toml`                                                               | discovery chain |
+| `--profile <profile>` | fnox profile to read values from                                                    | —               |
+| `--reseal`            | Re-encrypt every secret, including those already sealed (for key rotation)          | `false`         |
+| `--edit <keys>`       | Re-seal the named keys (comma-separated) with new values                            | —               |
+| `--stdin`             | With `--edit <key>`, read the value from stdin even in a terminal (one key at most) | `false`         |
+
+Without `-c`, `seal` uses `ENVPKT_CONFIG` when set. Otherwise it looks for `envpkt.toml` in the current directory and its parents, then in your custom search paths, your home folder and cloud storage.
+
+## Where values come from
+
+Without `--edit`, `seal` encrypts every secret that isn't sealed yet. It looks for each value in this order:
+
+1. `fnox export`, when fnox is installed (`--profile` picks the profile)
+2. An environment variable with the same name as the key
+3. A prompt, when running in a terminal
+
+Keys with no value are skipped and listed; if no key has a value, the command exits with an error. Aliases (`from_key`) are never sealed: seal the secret they point to. External entries (`external = true`) are never sealed either: their value lives in another store. A key defined in both `[secret.*]` and `[env.*]` stops the command.
+
+## Replacing a value with `--edit`
+
+`--edit` skips the lookup above and takes the new value from you. In a terminal it prompts for each key, and asks before overwriting a sealed one. The prompt shows what you type.
+
+Without a terminal, or with `--stdin`, it reads one key's value from stdin and strips one trailing newline. A piped value replaces a sealed one without asking, and is never echoed or logged.
+
+## Key rotation with `--reseal`
+
+`--reseal` decrypts the sealed values and encrypts them again for the current `identity.recipient`. It needs the private key. It uses `identity.key_file` when set, and stops with an error if that file is missing. Otherwise it uses `ENVPKT_AGE_KEY_FILE`, then `~/.envpkt/age-key.txt`.
+
+## Examples
+
+```bash
+# Seal every secret that isn't sealed yet
+envpkt seal
+
+# Seal a specific config
+envpkt seal -c prod.envpkt.toml
+
+# Replace one value from the clipboard, without it touching the terminal
+pbpaste | envpkt seal --edit STRIPE_API_KEY
+
+# Re-encrypt everything after changing the recipient key
+envpkt seal --reseal
+```
