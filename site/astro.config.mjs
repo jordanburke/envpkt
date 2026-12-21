@@ -31,6 +31,7 @@ export default defineConfig({
             { slug: "cli" },
             { slug: "cli/init" },
             { slug: "cli/keygen" },
+            { slug: "cli/seal" },
             { slug: "cli/audit" },
             { slug: "cli/inspect" },
             { slug: "cli/resolve" },
