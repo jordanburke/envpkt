@@ -50,7 +50,7 @@
     "somamcp": "^2.11.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "~2.4.0",
+    "@modelcontextprotocol/client": "~2.6.0",
     "@types/node": "^24.19.2",
     "@typescript/native": "npm:typescript@7.1.2",
     "oxfmt": "0.84.0",
