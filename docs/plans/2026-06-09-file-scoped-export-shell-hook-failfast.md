@@ -235,7 +235,7 @@ against the current recipient). Harden it so overwriting a sealed value is a con
 
 - When `--edit` would replace an **already-sealed** `encrypted_value`, confirm first:
   `"Replace the sealed value for <KEY>? The previous value can't be recovered without the
-original key. [y/N]"`. `--edit` is interactive-only already, so the prompt is free in automation.
+  original key. [y/N]"`. `--edit` is interactive-only already, so the prompt is free in automation.
 - `--reseal` is unchanged — it decrypts with the original key and never prompts for the plaintext
   of an already-sealed entry.
 

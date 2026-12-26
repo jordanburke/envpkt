@@ -12,14 +12,14 @@ catalog = "../shared/catalog.toml"
 
 # --- Identity (optional) ---
 [identity]
-name = "data-processor"                    # Display name (required in [identity])
-consumer = "agent"                         # "agent" | "service" | "developer" | "ci"
-description = "Processes customer data"    # Agent role description
-capabilities = ["read", "write", "admin"]  # Agent-level capabilities
-expires = "2025-12-31"                     # Agent credential expiration (YYYY-MM-DD)
-services = ["openai", "postgres", "s3"]    # Service dependencies
-key_file = "./keys/agent.age"             # Path to encrypted age identity key
-recipient = "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"  # Age public key
+name = "data-processor" # Display name (required in [identity])
+consumer = "agent" # "agent" | "service" | "developer" | "ci"
+description = "Processes customer data" # Agent role description
+capabilities = ["read", "write", "admin"] # Agent-level capabilities
+expires = "2025-12-31" # Agent credential expiration (YYYY-MM-DD)
+services = ["openai", "postgres", "s3"] # Service dependencies
+key_file = "./keys/agent.age" # Path to encrypted age identity key
+recipient = "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p" # Age public key
 secrets = ["OPENAI_API_KEY", "DB_PASSWORD"] # Keys to pull from catalog
 
 # --- Per-Secret Metadata ---
@@ -96,23 +96,23 @@ purpose = "Application log verbosity"
 # for secrets, `value` for env).
 
 [secret.LEGACY_API_KEY]
-from_key = "secret.MY_API_KEY"   # references another [secret.*] entry
+from_key = "secret.MY_API_KEY" # references another [secret.*] entry
 purpose = "Legacy name some consumer still reads"
 
 [env.LEGACY_MODE]
-from_key = "env.NODE_ENV"        # references another [env.*] entry
+from_key = "env.NODE_ENV" # references another [env.*] entry
 
 # --- Lifecycle Policy (optional) ---
 [lifecycle]
-stale_warning_days = 90        # Days since creation to flag as stale (default: 90)
-require_expiration = false     # Require expires on all secrets (default: false)
-require_service = false        # Require service on all secrets (default: false)
+stale_warning_days = 90 # Days since creation to flag as stale (default: 90)
+require_expiration = false # Require expires on all secrets (default: false)
+require_service = false # Require service on all secrets (default: false)
 
 # --- Callbacks (optional) ---
 [callbacks]
-on_expiring = "./scripts/notify-slack.sh"    # Runs when secrets are expiring soon
-on_expired = "./scripts/alert-pagerduty.sh"  # Runs when secrets have expired
-on_audit_fail = "./scripts/audit-alert.sh"   # Runs when audit fails
+on_expiring = "./scripts/notify-slack.sh" # Runs when secrets are expiring soon
+on_expired = "./scripts/alert-pagerduty.sh" # Runs when secrets have expired
+on_audit_fail = "./scripts/audit-alert.sh" # Runs when audit fails
 
 # --- Tools (optional) ---
 # Open namespace for third-party tool integrations

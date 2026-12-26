@@ -1,7 +1,7 @@
 node_modules
 .DS_Store
 
-# Generated / tool-managed files — Prettier must not reformat these.
+# Generated / tool-managed files — oxfmt must not reformat these.
 # pnpm manages the lockfile; reformatting it churns ~1k lines every validate.
 pnpm-lock.yaml
 # Written by `pnpm build:schema` (scripts/build-schema.ts); the generator owns its layout.

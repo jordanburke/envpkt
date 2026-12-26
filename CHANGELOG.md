@@ -358,7 +358,7 @@ decrypts what envpkt seals.
 
 - **`envpkt env export` emits secrets again on the explicit path; `scope` now gates only the
   ambient hook (`--track`).** 0.13.0 gated _all_ `env export`, which broke `eval "$(envpkt env
-export)"` setups that load a package's secrets at login. Plain `env export` now behaves like
+  export)"` setups that load a package's secrets at login. Plain `env export` now behaves like
   0.12.0 (emits everything); only `env export --track` — the path the shell hook uses — respects
   `scope`. So explicit invocations never silently withhold, while ambient `cd`-loading stays
   scoped. (Reverts the 0.13.0 breaking change on the explicit path.)
@@ -416,7 +416,7 @@ export)"` setups that load a package's secrets at login. Plain `env export` now 
 
 - **`envpkt seal --edit` now confirms before overwriting an already-sealed value.** Replacing a
   sealed `encrypted_value` discards the only ciphertext, so `--edit` asks `Replace the sealed
-value for <KEY>? [y/N]` first (declining keeps the existing value). Editing an unsealed entry is
+  value for <KEY>? [y/N]` first (declining keeps the existing value). Editing an unsealed entry is
   unaffected. Makes the "lost the key, re-provision from source" path a deliberate act.
 - **`envpkt env export` no longer emits secret values by default.** With the new `scope` field
   defaulting to `"exec"`, ambient `eval "$(envpkt env export)"` now exports only env defaults; add

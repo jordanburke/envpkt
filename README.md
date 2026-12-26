@@ -120,8 +120,8 @@ without duplicating the secret:
 
 ```toml
 [secret.API_KEY]
-service      = "stripe"
-expires      = "2027-01-15"
+service = "stripe"
+expires = "2027-01-15"
 rotation_url = "https://dashboard.stripe.com/apikeys"
 
 # Same governed value, under a legacy name some consumer expects
@@ -856,12 +856,12 @@ The optional `[identity]` section identifies the consumer of these credentials:
 ```toml
 [identity]
 name = "data-pipeline-agent"
-consumer = "agent"                     # agent | service | developer | ci
+consumer = "agent" # agent | service | developer | ci
 description = "ETL pipeline processor"
 capabilities = ["read-s3", "write-postgres"]
 expires = "2027-01-01"
 services = ["aws", "postgres"]
-secrets = ["DATABASE_URL", "AWS_KEY"]  # When using a catalog
+secrets = ["DATABASE_URL", "AWS_KEY"] # When using a catalog
 ```
 
 ### Lifecycle Policy
@@ -870,9 +870,9 @@ The optional `[lifecycle]` section configures audit behavior:
 
 ```toml
 [lifecycle]
-stale_warning_days = 90       # Flag secrets older than N days without updates
-require_expiration = true     # Require expires on all secrets
-require_service = true        # Require service on all secrets
+stale_warning_days = 90 # Flag secrets older than N days without updates
+require_expiration = true # Require expires on all secrets
+require_service = true # Require service on all secrets
 ```
 
 ## fnox Integration

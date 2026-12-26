@@ -1,5 +1,11 @@
 {
   "srcDir": "./src",
+  "lint": {
+    "tool": "oxlint"
+  },
+  "format": {
+    "tool": "oxfmt"
+  },
   "commands": {
     "build:schema": "tsx scripts/build-schema.ts"
   },

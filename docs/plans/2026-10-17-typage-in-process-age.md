@@ -46,7 +46,7 @@ Nothing else imports `age-encryption`. It exposes, all returning `Promise<Either
   it today (check `armor.encode`'s trailing newline against the current `.trim()`).
 - `decryptArmored(armored, identities: ReadonlyArray<string>)`: plaintext, byte for byte when it
   is valid UTF-8 (a leading BOM included). A malformed key fails by position (`identity 2 is not a
-valid age secret key`): typage's bech32 errors quote the whole key, so they never reach a message.
+  valid age secret key`): typage's bech32 errors quote the whole key, so they never reach a message.
 - `generateIdentity()`: `{ identity, recipient }`.
 - `parseIdentityFile(content)`: every `AGE-SECRET-KEY-` line, or a typed error for a
   passphrase-protected file, an `AGE-PLUGIN-` line, or no key.
