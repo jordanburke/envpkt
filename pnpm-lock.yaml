@@ -226,7 +226,7 @@ importers:
         version: 2.2.0
       functype-log:
         specifier: ^2.2.0
-        version: 2.2.0(functype@2.2.0)
+        version: 2.6.0(functype@2.2.0)
       functype-os:
         specifier: ^2.2.0
         version: 2.2.0(functype@2.2.0)
@@ -1993,8 +1993,8 @@ packages:
   function-bind@1.1.2:
     resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
 
-  functype-log@2.2.0:
-    resolution: {integrity: sha512-K5xwbC98weoWpt7n/5xeDe30W64Jk5UPV81Ft7Ueo3G02sVhH+crPYppC9r/3//50yqlIVb2CniLXDPB91g8iQ==}
+  functype-log@2.6.0:
+    resolution: {integrity: sha512-diUwNcCX1K+usQCYZGM2qFPiOxQl8jvWokiby5CvABOtO8si8qYcC5641YO97H4drtUQD9Z+Cq0pjzK+cCbCyA==}
     engines: {node: '>=18.17.0'}
     peerDependencies:
       functype: '>=0.60.0'
@@ -4101,7 +4101,7 @@ snapshots:
 
   function-bind@1.1.2: {}
 
-  functype-log@2.2.0(functype@2.2.0):
+  functype-log@2.6.0(functype@2.2.0):
     dependencies:
       functype: 2.2.0
 
@@ -4537,7 +4537,7 @@ snapshots:
       '@modelcontextprotocol/client': 2.4.0
       '@modelcontextprotocol/server': 2.4.0
       functype: 2.2.0
-      functype-log: 2.2.0(functype@2.2.0)
+      functype-log: 2.6.0(functype@2.2.0)
       hono: 4.13.20
       zod: 4.6.7
 
