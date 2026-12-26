@@ -136,25 +136,25 @@ See `references/envpkt-toml-reference.md` for the complete annotated schema.
 
 ```toml
 version = 1
-catalog = "./shared-catalog.toml"   # Optional shared catalog path
+catalog = "./shared-catalog.toml" # Optional shared catalog path
 
 [identity]
 name = "my-agent"
-consumer = "agent"                  # "agent" | "service" | "developer" | "ci"
+consumer = "agent" # "agent" | "service" | "developer" | "ci"
 description = "Data processing agent"
 capabilities = ["read", "write"]
 expires = "2025-12-31"
 services = ["openai", "postgres"]
-key_file = "./keys/agent.age"       # Path to encrypted age key
-recipient = "age1..."               # Public key for encryption
-secrets = ["OPENAI_API_KEY"]        # Keys to pull from catalog
+key_file = "./keys/agent.age" # Path to encrypted age key
+recipient = "age1..." # Public key for encryption
+secrets = ["OPENAI_API_KEY"] # Keys to pull from catalog
 
-[env.NODE_ENV]                          # Non-secret environment defaults
+[env.NODE_ENV] # Non-secret environment defaults
 value = "production"
 purpose = "Runtime environment mode"
 comment = "Override to 'development' for local testing"
 
-[secret.OPENAI_API_KEY]               # Per-secret metadata
+[secret.OPENAI_API_KEY] # Per-secret metadata
 service = "openai"
 expires = "2025-06-30"
 rotation_url = "https://platform.openai.com/api-keys"
@@ -204,10 +204,10 @@ on_audit_fail = "pagerduty-alert.sh"
 
 ```toml
 [secret.GITHUB_MCP_API_KEY]
-mcp = [{ server = "acme-github" }]                                  # Authorization: Bearer <value>
+mcp = [{ server = "acme-github" }] # Authorization: Bearer <value>
 
 [secret.CF_API_KEY]
-mcp = [{ server = "cloudflare", header = "x-api-key", scheme = "" }]  # x-api-key: <value>
+mcp = [{ server = "cloudflare", header = "x-api-key", scheme = "" }] # x-api-key: <value>
 ```
 
 ```json
@@ -233,7 +233,7 @@ service = "example"
 expires = "2026-12-31"
 
 [secret.LEGACY_API_KEY]
-from_key = "secret.API_KEY"   # reuses the governed value under a second name
+from_key = "secret.API_KEY" # reuses the governed value under a second name
 ```
 
 Rules: same-type only (secret→secret, env→env), single hop (no chains), and
@@ -252,16 +252,16 @@ boundary (`boot()`, `exec`, `env export`).
 
 ```toml
 [namespace]
-prefix    = "ACME"
-separator = "__"   # optional, default; MUST be shell-safe ([A-Za-z0-9_])
+prefix = "ACME"
+separator = "__" # optional, default; MUST be shell-safe ([A-Za-z0-9_])
 
-[secret.API_KEY]   # injected as ACME__API_KEY
+[secret.API_KEY] # injected as ACME__API_KEY
 service = "example"
 
-[env.LOG_LEVEL]    # injected as ACME__LOG_LEVEL
+[env.LOG_LEVEL] # injected as ACME__LOG_LEVEL
 value = "info"
 
-[secret.SHARED]    # per-entry override; "" opts out → injected as plain SHARED
+[secret.SHARED] # per-entry override; "" opts out → injected as plain SHARED
 service = "svc"
 namespace = ""
 ```

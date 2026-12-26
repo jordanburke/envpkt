@@ -116,7 +116,7 @@ See [`examples/sealed-agent.toml`](../sealed-agent.toml) for a full example. The
 ```toml
 [identity]
 name = "my-agent"
-recipient = "age1..."    # Public key — safe to commit
+recipient = "age1..." # Public key — safe to commit
 key_file = "identity.txt" # Private key path — add to .gitignore
 ```
 

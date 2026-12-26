@@ -52,9 +52,14 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "~2.4.0",
     "@types/node": "^24.19.2",
-    "ts-builds": "^5.0.0",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "ts-builds": "^5.1.1",
     "tsdown": "^0.23.7",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
   },
   "type": "module",
   "engines": {
@@ -76,6 +81,5 @@
     "dist",
     "schemas"
   ],
-  "prettier": "ts-builds/prettier",
   "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }

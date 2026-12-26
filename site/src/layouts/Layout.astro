@@ -15,7 +15,7 @@ const image = new URL("/og.png", Astro.site).href
 ---
 
 <!doctype html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en" style="scroll-behavior: smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,7 +52,10 @@ const image = new URL("/og.png", Astro.site).href
       })()
     </script>
   </head>
-  <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50" style="font-family: 'Inter', sans-serif;">
+  <body
+    class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50"
+    style="font-family: &quot;Inter&quot;, sans-serif"
+  >
     <slot />
   </body>
 </html>

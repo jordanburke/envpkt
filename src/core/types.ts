@@ -25,7 +25,13 @@ export type AgentIdentity = Identity
 export type HealthStatus = "healthy" | "degraded" | "critical"
 
 export type SecretStatus =
-  "healthy" | "expiring_soon" | "expired" | "stale" | "missing" | "missing_metadata" | "external"
+  | "healthy"
+  | "expiring_soon"
+  | "expired"
+  | "stale"
+  | "missing"
+  | "missing_metadata"
+  | "external"
 
 // --- Audit types ---
 
